@@ -1,13 +1,14 @@
 import logging
 import gspread
 import re
+import os
 from datetime import datetime
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 
 # Token do bot do Telegram
-TOKEN = '8316812952:AAFhuFMS3tjXZnkATNLwdxZjq5W9YOWqMlE' 
+TOKEN = os.getenv("BOT_TOKEN") 
 
 NOME_DA_SUA_PLANILHA = 'Gastos - Bot' 
 
@@ -190,3 +191,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
