@@ -20,13 +20,16 @@ logging.basicConfig(
 
 # Autenticação com a Planilha Google
 try:
-    gc = gspread.service_account(filename='credenciais.json')
+    # 🚨 LINHA CORRIGIDA: Usando o caminho absoluto para o Secret File no Render
+    gc = gspread.service_account(filename='/etc/secrets/credenciais.json')
     # Abre a planilha pelo nome corrigido
     sh = gc.open(NOME_DA_SUA_PLANILHA).sheet1 
     logging.info("Conexão com a Planilha Google bem-sucedida.")
 except Exception as e:
     logging.error(f"Erro ao conectar com a Planilha Google: {e}")
-    exit()
+    # Usamos exit() apenas em desenvolvimento, em produção é melhor deixar o log e o processo falhar
+    # Mas, como está no seu código original, mantemos por enquanto.
+    exit() 
 
 # Função para o comando /start
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -191,4 +194,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
